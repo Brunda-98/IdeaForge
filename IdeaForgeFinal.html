@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IdeaForge</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff4df;--ink:#141210;--card:#fffdf8;--sh:#141210;--or:#ff5a1f;--ye:#ffd43b;--muted:#5d564b;
+--h:'Bricolage Grotesque','Arial Black',system-ui,sans-serif;--b:'DM Sans',system-ui,-apple-system,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15130f;--ink:#f6efe2;--card:#1f1c17;--sh:#f6efe2;--muted:#b3ab9c}}
+:root[data-theme="dark"]{--bg:#15130f;--ink:#f6efe2;--card:#1f1c17;--sh:#f6efe2;--muted:#b3ab9c}
+html{scroll-behavior:smooth;scroll-padding-top:90px}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--b);overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3{font-family:var(--h);margin:0;line-height:1.05;letter-spacing:-.02em}
+.w{max-width:1180px;margin:0 auto;padding:0 24px}
+.btn{display:inline-block;border:2.5px solid var(--ink);background:var(--card);padding:10px 20px;border-radius:10px;font-weight:700;box-shadow:4px 4px 0 var(--sh);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--sh)}
+.or{background:var(--or)!important;color:#141210}.ye{background:var(--ye)!important;color:#141210}.btn.s{padding:5px 12px;font-size:14px;box-shadow:3px 3px 0 var(--sh);border-radius:8px}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:2.5px solid var(--ink)}
+.nav .w{display:flex;align-items:center;gap:22px;height:66px}
+.logo{font:800 25px var(--h);display:flex;align-items:center;gap:8px}
+.logo b{width:26px;height:26px;background:var(--or);border:2.5px solid var(--ink);border-radius:7px;display:grid;place-items:center;font-size:14px;transform:rotate(-8deg);color:#141210}
+.nav nav{display:flex;gap:20px;font-weight:700}.nav nav a{position:relative}.nav nav a.on{box-shadow:0 3px 0 var(--or)}
+.bd{background:var(--or);color:#141210;border-radius:99px;font-size:11px;padding:0 6px;margin-left:3px;border:2px solid var(--ink)}
+.nav .r{margin-left:auto;display:flex;gap:12px;align-items:center}
+.av{width:38px;height:38px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;font:700 13px var(--h);color:#141210;flex:none}
+main{min-height:70vh;padding-bottom:40px}
+.hero{padding:56px 0 30px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:800}
+.hero em{font-style:normal;background:var(--ye);color:#141210;padding:0 .12em;border:3px solid var(--ink);border-radius:10px;display:inline-block;transform:rotate(-2deg)}
+.hero p{font-size:19px;max-width:30em;margin:20px 0 26px;color:var(--muted)}.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{border:2.5px solid var(--ink);border-radius:14px;padding:14px 16px;background:var(--card);box-shadow:5px 5px 0 var(--sh)}.stat b{font:800 38px var(--h);display:block;line-height:1}.stat span{color:var(--muted);font-size:14px}
+.sec{padding:30px 0}.hd{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:18px}.hd h2{font-size:clamp(30px,4vw,46px)}
+.pg h1{font-size:clamp(36px,5vw,58px);margin:34px 0 6px}.sub{color:var(--muted);margin:0 0 22px}
+.in{border:2.5px solid var(--ink);border-radius:10px;padding:9px 14px;background:var(--card);min-width:0}
+.chip{border:2.5px solid var(--ink);background:var(--card);border-radius:99px;padding:5px 14px;font-weight:700;font-size:14px}.chip.on{background:var(--ink);color:var(--bg)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:24px}
+.card{border:2.5px solid var(--ink);border-radius:16px;background:var(--card);box-shadow:6px 6px 0 var(--sh);display:flex;flex-direction:column;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--sh)}
+.band{padding:12px 18px;border-bottom:2.5px solid var(--ink);color:#141210;display:flex;justify-content:space-between;font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+.cb{padding:18px;display:flex;flex-direction:column;gap:11px;flex:1}.cb h3{font-size:25px}.cb p{margin:0;color:var(--muted);font-size:15px}
+.slots{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:700}.slots i{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--ink)}.slots i.f{background:var(--or)}
+.tg span{display:inline-block;border:2px solid var(--ink);border-radius:6px;padding:0 8px;font-size:12.5px;font-weight:700;margin:0 5px 5px 0}.tg .m{background:var(--ye);color:#141210}
+.cf{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:11px;border-top:2px dashed var(--muted);font-size:14px;gap:8px}
+.by{display:flex;align-items:center;gap:8px;font-weight:700}.by .av{width:28px;height:28px;font-size:10px;border-width:2px}
+.ic{border:2px solid var(--ink);background:transparent;border-radius:8px;padding:2px 9px;font-weight:700}.ic.on{background:var(--ye);color:#141210}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{border:2.5px solid var(--ink);border-radius:14px;padding:20px;background:var(--card)}.step b{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--or);color:#141210;border:2.5px solid var(--ink);font:800 18px var(--h);margin-bottom:8px}.step h3{font-size:22px;margin-bottom:4px}.step p{margin:0;color:var(--muted)}
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.pc{border:2.5px solid var(--ink);border-radius:14px;background:var(--card);padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:5px 5px 0 var(--sh)}.pc .av{width:50px;height:50px;font-size:16px}.pc h3{font-size:19px}.pc small{color:var(--muted)}
+.box{border:2.5px solid var(--ink);border-radius:14px;background:var(--card);padding:18px}
+.rl{display:flex;align-items:center;gap:12px;border:2.5px solid var(--ink);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:var(--card)}.rl .av{width:34px;height:34px;font-size:11px}.rl>div{flex:1}.rl small{color:var(--muted);display:block}.dash{border-style:dashed}
+.cta{margin:36px 0;border:2.5px solid var(--ink);border-radius:20px;background:var(--or);color:#141210;padding:38px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;box-shadow:8px 8px 0 var(--sh)}.cta h2{font-size:clamp(28px,4vw,48px);max-width:14em}
+.form{max-width:620px}.form label{display:block;font-weight:700;margin:14px 0 4px}.form .in{width:100%}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.col{border:2.5px solid var(--ink);border-radius:14px;padding:12px;background:var(--card);min-height:200px}.col h3{font-size:18px;margin-bottom:10px}
+.tk{border:2px solid var(--ink);border-radius:10px;padding:8px 10px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--bg)}
+.col.hl{background:var(--ye);color:#141210}.bp{position:absolute;right:0;top:46px;width:300px;max-width:88vw;background:var(--card);border:2.5px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--sh);z-index:30;padding:4px}.bp div{padding:9px 10px;border-bottom:2px dashed var(--muted);font-size:14px;cursor:pointer}.bp div.u{font-weight:700}.bp div:last-child{border:0}#bc{background:var(--or);color:#141210;border-radius:99px;font-size:11px;padding:0 6px}#bc:empty{display:none}.tk[draggable]{cursor:grab}.ip h2{font-size:44px;margin:10px 0}.ip h4{font:800 18px var(--h);margin:22px 0 10px}.pc h3 a:hover{color:var(--or)}
+.msg{display:grid;grid-template-columns:260px 1fr;border:2.5px solid var(--ink);border-radius:16px;background:var(--card);overflow:hidden;height:min(560px,70vh)}
+.th{border-right:2.5px solid var(--ink);overflow:auto}.th button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:12px;border:0;border-bottom:2px solid var(--ink);background:transparent}.th button.on{background:var(--ye);color:#141210}.th small{display:block;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.cv{display:flex;flex-direction:column;min-width:0}.cvb{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:75%;padding:8px 13px;border:2px solid var(--ink);border-radius:14px;background:var(--bg)}.bub.me{align-self:flex-end;background:var(--or);color:#141210}
+.cvf{display:flex;gap:8px;padding:10px;border-top:2.5px solid var(--ink)}.cvf .in{flex:1}
+.al{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.al>div:nth-child(2){flex:1;min-width:200px}
+.pf{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin:34px 0 20px}.pf .av{width:96px;height:96px;font-size:34px}
+.ov{position:fixed;inset:0;background:rgba(20,18,16,.55);z-index:40;display:none}.ov.on{display:block}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(540px,100%);background:var(--bg);border-left:2.5px solid var(--ink);z-index:41;padding:calc(22px + env(safe-area-inset-top,0px)) 24px 30px;overflow-y:auto;transform:translateX(105%);transition:transform .25s}.dr.on{transform:none}
+.dr h2{font-size:36px;margin:10px 0}.dr h4{font:800 18px var(--h);margin:22px 0 10px}.x{float:right;border:2.5px solid var(--ink);background:var(--card);border-radius:8px;width:36px;height:36px;font-weight:800}
+.cm{border-left:4px solid var(--or);padding:2px 12px;margin-bottom:10px}.hist{list-style:none;padding:0;margin:0 0 0 6px;border-left:3px solid var(--ink)}.hist li{padding:0 0 10px 16px;position:relative}.hist li:before{content:"";position:absolute;left:-9px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--ye);border:2.5px solid var(--ink)}
+.toast{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom,0px));left:50%;translate:-50% 140px;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:10px;font-weight:700;z-index:60;transition:translate .25s}.toast.on{translate:-50% 0}
+.empty{border:2.5px dashed var(--ink);border-radius:14px;padding:30px;text-align:center;color:var(--muted)}
+footer{border-top:2.5px solid var(--ink);padding:24px 0;color:var(--muted);font-size:14px}
+@media(max-width:860px){.hero,.steps,.board{grid-template-columns:1fr}.msg{grid-template-columns:1fr;height:auto}.th{display:flex;overflow-x:auto;border-right:0;border-bottom:2.5px solid var(--ink)}.th button{width:auto;border-bottom:0}.cv{height:380px}
+.nav .w{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:6px;gap:6px 12px}.nav nav{order:3;width:100%;overflow-x:auto;white-space:nowrap;gap:20px;font-size:14px;padding:4px 0 8px}.nav .r .btn{display:none}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.cta{padding:24px}.w{padding:0 16px}}
+
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E")}
+.card{position:relative}
+.tick{border-block:2.5px solid var(--ink);background:var(--ye);color:#141210;overflow:hidden;white-space:nowrap;font-weight:700}.tick div{display:inline-block;padding:8px 0;animation:tk 45s linear infinite}.tick span{margin:0 26px}@keyframes tk{to{transform:translateX(-50%)}}
+.hero>div:first-child{position:relative}.dd{position:absolute;right:0;top:-34px;width:80px;stroke:var(--or);fill:none;stroke-width:4;stroke-linecap:round;transform:rotate(10deg)}
+.stg{display:flex;gap:4px}.stg i{flex:1;height:10px;border:2px solid var(--ink);border-radius:4px}.stg i.f{background:var(--or)}
+.stk{position:absolute;top:54px;right:10px;background:var(--ye);color:#141210;border:2.5px solid var(--ink);padding:1px 9px;font:800 12px var(--h);transform:rotate(6deg);z-index:2}
+.av2{display:flex}.av2 .av{width:26px;height:26px;font-size:9px;border-width:2px;margin-left:-8px}.av2 .av:first-child{margin-left:0}.av2 .av.d{background:transparent;border-style:dashed}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}.tile{border:2.5px solid var(--ink);border-radius:14px;padding:16px;color:#141210;box-shadow:5px 5px 0 var(--sh);text-align:left;font-weight:700;transition:transform .12s}.tile:hover{transform:translate(-2px,-2px)}.tile b{display:block;font:800 34px var(--h)}
+.sk{height:260px;border:2.5px solid var(--ink);border-radius:16px;background:linear-gradient(90deg,var(--card),var(--bg),var(--card));background-size:200% 100%;animation:sk 1.1s linear infinite}@keyframes sk{to{background-position:-200% 0}}
+.cf2{position:fixed;top:-20px;width:10px;height:14px;z-index:70;animation:cf 1.8s ease-in forwards}@keyframes cf{to{transform:translateY(110vh) rotate(720deg)}}
+.pal{position:fixed;top:14vh;left:50%;translate:-50% 0;width:min(560px,92vw);background:var(--card);border:2.5px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 var(--sh);z-index:80;padding:10px;display:none}.pal.on{display:block}.pal div div{padding:8px 10px;border-radius:8px;cursor:pointer}.pal div div:hover,.pal div div.s{background:var(--ye);color:#141210}
+</style>
+</head>
+<body>
+<header class="nav"><div class="w">
+  <a class="logo" href="#home"><b>✦</b>IdeaForge</a>
+  <nav id="nav"></nav>
+  <div class="r"><span style="position:relative"><button class="ic" data-a="bell" aria-label="Notifications" style="display:flex;align-items:center;gap:5px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 004 0"/></svg><b id="bc"></b></button><div class="bp" id="bp" hidden></div></span><button class="ic" data-a="pal" aria-label="Search (Ctrl+K)" title="Search (Ctrl+K)">⌕</button><button class="ic" data-a="theme" aria-label="Toggle light or dark theme" title="Light / dark">◐</button><span id="auth" style="display:flex;gap:12px;align-items:center"></span></div>
+</div></header>
+<main id="app"></main>
+<footer><div class="w">© 2026 IdeaForge · built by students, for students</div></footer>
+<div class="ov" id="ov" onclick="closeD()"></div>
+<aside class="dr" id="dr" aria-label="Idea details"></aside>
+<div class="pal" id="pal"><input class="in" id="pi" placeholder="Search pages, ideas, builders… (Esc to close)" style="width:100%;margin-bottom:6px"><div id="pl"></div></div><div class="toast" id="toast"></div>
+
+<script>
+const COL={Sustainability:"#9be36b",Education:"#ffd43b",Health:"#ff9bb3",Technology:"#8fb3ff","Social impact":"#ffb078"},AVC=["#9be36b","#ffd43b","#ff9bb3","#8fb3ff","#ffb078"],CATS=Object.keys(COL);
+const $=id=>document.getElementById(id),ini=n=>n.split(" ").map(x=>x[0]).join("").slice(0,2).toUpperCase(),avc=n=>AVC[[...n].reduce((s,c)=>s+c.charCodeAt(0),0)%5];
+const init=()=>({user:"Aarav Sharma",skills:["Android","Maps","React","Figma"],bio:"CSE student. Building things for campus life. Looking for teammates who ship.",
+ideas:[
+{id:1,t:"EcoTrack",c:"Sustainability",s:"Prototype",a:"Priya Mehta",d:"A hostel-friendly carbon footprint tracker. Log meals, travel and power use and get one weekly number plus three small things to change.",r:[["Flutter dev","Karan M."],["UI designer",null],["Backend (Node)",null]],u:124,age:2,cm:[["Aditya","Have you thought about streaks to keep people logging daily?"]],h:["v3 – suggestions from past logs","v2 – new UI, community forum","v1 – idea posted"]},
+{id:2,t:"PeerLearn",c:"Education",s:"Just an idea",a:"Rohan Verma",d:"Swap skills instead of paying for courses. You teach what you know, you learn what you need, matched by skill and time slot.",r:[["React dev",null],["DB designer",null],["Matching logic","Neha J."]],u:98,age:4,cm:[["Neha","Could finished sessions earn a certificate?"]],h:["v1 – idea posted"]},
+{id:3,t:"MindMates",c:"Health",s:"Building",a:"Ananya Singh",d:"Anonymous check-ins and small peer groups for exam season, linked to campus counselling. Design is done; chat and moderation are not.",r:[["Designer","Isha P."],["WebSockets dev",null],["Android tester","Aarav Sharma"],["Researcher","Sneha K."]],u:210,age:6,cm:[["Karan","Happy to help with the chat part."]],h:["v2 – added moderation flow","v1 – idea posted"]},
+{id:4,t:"BusBuddy",c:"Technology",s:"Prototype",a:"Aarav Sharma",d:"Riders opt in to share location while on the campus bus, so everyone else sees a live ETA. No hardware needed.",r:[["Android dev",null],["Maps API",null],["UI designer","Isha P."]],u:57,age:8,cm:[],h:["v1 – idea posted"]},
+{id:5,t:"Plate Share",c:"Social impact",s:"Just an idea",a:"Meera Nair",d:"Hostel messes cook too much. A board where volunteers claim a pickup and deliver surplus food to nearby shelters.",r:[["Web dev",null],["Outreach lead","Dev R."],["Designer",null]],u:73,age:9,cm:[["Rohit","Could we start with just one mess as a pilot?"]],h:["v1 – idea posted"]}],
+reqs:[{id:1,who:"Karan Malhotra",role:"Android dev",idea:4,st:0},{id:2,who:"Isha Patel",role:"Maps API",idea:4,st:0}],
+tasks:{4:[["Sketch rider flow",0],["Set up Maps key",1],["Pick app name",2]],3:[["Test onboarding on Android",1]]},
+th:[{w:"Karan Malhotra",m:[[0,"Saw BusBuddy. I can take the Android side."],[1,"Great, check the alerts tab and accept."]]},{w:"Isha Patel",m:[[0,"Do you want the rider screen in a bottom sheet?"]]},{w:"Ananya Singh",m:[[0,"Thanks for testing MindMates!"]]}],
+ups:{},saved:{},sent:{},logged:false,role:null,link:"",people:{}});
+let S;try{S=JSON.parse(localStorage.getItem("if4"))||init()}catch(e){S=init()}
+const save=()=>{try{localStorage.setItem("if4",JSON.stringify(S))}catch(e){}};
+const PPL=[["Karan Malhotra","Full-stack dev","React · Node"],["Isha Patel","UI/UX designer","Figma · Product"],["Rohit Nair","ML student","Python · ML"],["Sneha Kulkarni","Researcher","Writing · Research"]];
+const idea=id=>S.ideas.find(x=>x.id==id),open=i=>i.r.filter(r=>!r[1]).length;
+const match=r=>S.role=="dev"&&S.skills.some(s=>r.toLowerCase().includes(s.toLowerCase()));
+const mine=i=>i.a===S.user||i.r.some(r=>r[1]===S.user);
+let F={cat:"All",q:"",sort:"n",fit:false,sv:false},proj=null,thr=0,sel=null;
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");setTimeout(()=>$("toast").classList.remove("on"),2200)}
+function card(i){return `<article class="card" data-id="${i.id}">${stk(i)}<div class="band" style="background:${COL[i.c]}"><span>${i.c}</span><span>${i.closed?"Closed":i.s}</span></div>
+<div class="cb"><h3>${i.t}</h3><p>${i.d.length>115?i.d.slice(0,113)+"…":i.d}</p>
+<div class="stg" title="${i.s}">${STG.map((x,k)=>`<i class="${k<=si(i)?"f":""}"></i>`).join("")}</div>
+<div class="slots"><div class="av2">${i.r.map(r=>r[1]?`<div class="av" style="background:${avc(r[1])}">${ini(r[1])}</div>`:`<div class="av d"></div>`).join("")}</div><span>${open(i)} open</span>${S.role=="dev"&&open(i)?`<span class="bd" style="margin-left:auto;font-size:12px">${Math.round(i.r.filter(r=>!r[1]&&match(r[0])).length/open(i)*100)}% match</span>`:""}</div>
+<div class="tg">${i.r.filter(r=>!r[1]).map(r=>`<span class="${match(r[0])?"m":""}">${r[0]}</span>`).join("")}</div>
+<div class="cf"><div class="by"><div class="av" style="background:${avc(i.a)}">${ini(i.a)}</div>${i.a}</div><span><button class="ic ${S.saved[i.id]?"on":""}" data-a="sv" data-id="${i.id}" aria-label="Save">${S.saved[i.id]?"★":"☆"}</button> <button class="ic ${S.ups[i.id]?"on":""}" data-a="up" data-id="${i.id}">▲ ${i.u+(S.ups[i.id]?1:0)}</button></span></div></div></article>`}
+const V={
+home(){const top=[...S.ideas].sort((a,b)=>b.u-a.u).slice(0,3),fit=[];S.ideas.forEach(i=>i.r.forEach(r=>{if(!r[1]&&match(r[0]))fit.push([i,r[0]])}));
+return `${tick()}<div class="w"><section class="hero"><div><h1>Your idea needs a <em>team.</em></h1><p>Post the project you can’t build alone. Say which skills you’re missing. Students who have them show up, and you ship it together.</p>
+<div class="row">${heroBtns()}</div><div class="tools" style="margin:20px 0 0"><b>Browse by skill:</b>${["React","Figma","Python","Node","Android"].map(s=>`<button class="chip" data-a="skq" data-s="${s}">${s}</button>`).join("")}</div><svg class="dd" viewBox="0 0 70 60"><path d="M5 52C18 4 56 4 62 40M62 40l-15-8M62 40l5-16"/></svg></div>
+<div class="stats"><div class="stat">${nb(124+S.ideas.length-5)}<span>ideas posted</span></div><div class="stat">${nb(ST.students)}<span>students</span></div><div class="stat">${nb(ST.prog)}<span>in progress</span></div><div class="stat">${nb(ST.launched)}<span>launched</span></div></div></section>
+${about()}${onb()}<section class="sec" ${S.role=="dev"?"":"hidden"}><div class="hd"><h2>Roles that match your skills</h2><a class="btn s" href="#explore">See all</a></div>
+${fit.length?fit.slice(0,4).map(([i,r])=>`<div class="rl" style="cursor:pointer" data-id="${i.id}"><div><b>${r}</b><small>in ${i.t} · by ${i.a}</small></div><span class="btn s ye">View</span></div>`).join(""):'<div class="empty">Add skills on your profile to see matching roles.</div>'}</section>
+${S.role=="owner"?`<section class="sec"><div class="hd"><h2>Your ideas</h2><a class="btn s ye" href="#post">+ New idea</a></div>${S.ideas.filter(i=>i.a===S.user).length?`<div class="grid">${S.ideas.filter(i=>i.a===S.user).map(card).join("")}</div>`:'<div class="empty">You haven’t posted an idea yet.</div>'}</section>`:""}${potw(top)}<section class="sec"><div class="hd"><h2>Trending this week</h2></div><div class="grid">${top.map(card).join("")}</div></section>${tiles()}${chal()}${shipped()}
+<section class="sec"><div class="hd"><h2>How it works</h2></div><div class="steps"><div class="step"><b>1</b><h3>Post it rough</h3><p>One paragraph is enough. Pick the roles you need.</p></div><div class="step"><b>2</b><h3>Talk it out</h3><p>People comment, ask questions, request to join.</p></div><div class="step"><b>3</b><h3>Build together</h3><p>Accept teammates and track tasks in your project board.</p></div></div></section>
+${S.role=="dev"?"":`<section class="sec"><div class="hd"><h2>Builders to meet</h2></div><div class="ppl">${PPL.slice(0,4).map((p,k)=>`<div class="pc"><div class="av" style="background:${AVC[k%5]}">${ini(p[0])}</div><h3><a href="#builder-${k}">${p[0]}</a></h3><small>${p[1]} · ${p[2]}</small><a href="#builder-${k}" style="font-weight:700;text-decoration:underline">View profile →</a><button class="btn s ${S.people[k]?"ye":""}" data-a="inv" data-k="${k}">${S.people[k]?"Invited ✓":"Invite"}</button></div>`).join("")}</div></section>`}
+<div class="cta"><h2>${S.role=="dev"?"Got skills? Someone needs you.":"Stuck in your notes app? Post it."}</h2>${ctaBtn()}</div></div>`},
+explore(){let f=S.ideas.filter(i=>(F.cat==="All"||i.c===F.cat)&&(i.t+i.d+i.a+i.r.map(r=>r[0]).join(" ")).toLowerCase().includes(F.q)&&(!F.fit||i.r.some(r=>!r[1]&&match(r[0])))&&(!F.sv||S.saved[i.id]));
+f.sort((a,b)=>F.sort==="u"?b.u-a.u:F.sort==="o"?open(b)-open(a):a.age-b.age);
+return `<div class="w pg"><h1>Explore ideas</h1><p class="sub">${f.length} ideas looking for people.</p><div class="tools"><input class="in" id="q" type="search" value="${esc(F.q)}" placeholder="Search ideas, skills, people" aria-label="Search" style="flex:1;min-width:200px">
+<select class="in" id="so" aria-label="Sort"><option value="n">Newest</option><option value="u" ${F.sort=="u"?"selected":""}>Most upvoted</option><option value="o" ${F.sort=="o"?"selected":""}>Most open spots</option></select></div>
+<div class="tools">${["All",...CATS].map(c=>`<button class="chip ${F.cat===c?"on":""}" data-a="cat" data-c="${c}">${c}</button>`).join("")}${S.role=="dev"?`<button class="chip ${F.fit?"on":""}" data-a="fit">Matches my skills</button>`:""}<button class="chip ${F.sv?"on":""}" data-a="svf">★ Saved</button></div>
+${LD?'<div class="grid">'+'<div class="sk"></div>'.repeat(6)+'</div>':f.length?`<div class="grid">${f.map(card).join("")}</div>`:'<div class="empty">Nothing matches. Try other filters, or post it yourself.</div>'}</div>`},
+post(){return `<div class="w pg"><h1>Post an idea</h1><p class="sub">Keep it rough. You can edit it later and every change is saved as a version.</p><div class="form">
+<label for="pt">Title</label><input class="in" id="pt" placeholder="e.g. Lost &amp; found app for campus">
+<label for="pc">Category</label><select class="in" id="pc">${CATS.map(c=>`<option>${c}</option>`).join("")}</select>
+<label for="ps">Stage</label><select class="in" id="ps"><option>Just an idea</option><option>Prototype</option><option>Building</option></select>
+<label for="pd">What is it?</label><textarea class="in" id="pd" rows="5" placeholder="What problem does it solve? What have you done so far?"></textarea>
+<label for="pr">Skills you need (comma separated)</label><input class="in" id="pr" placeholder="React, UI designer, Python">
+<label for="pk">Link (GitHub, Figma or demo, optional)</label><input class="in" id="pk" placeholder="github.com/you/project">
+<div style="margin-top:20px"><button class="btn or" data-a="pub">Publish idea</button></div></div></div>`},
+projects(){const ps=S.ideas.filter(mine);if(!ps.length)return `<div class="w pg"><h1>My projects</h1><div class="empty">You’re not on any project yet. Post an idea or request to join one.</div></div>`;
+if(!ps.some(p=>p.id==proj))proj=ps[0].id;const p=idea(proj),T=S.tasks[proj]||[],dn=T.filter(t=>t[1]==2).length,pc=T.length?Math.round(dn/T.length*100):0;
+return `<div class="w pg"><h1>My projects</h1><div class="tools">${ps.map(x=>`<button class="chip ${x.id==proj?"on":""}" data-a="pj" data-id="${x.id}">${x.t}</button>`).join("")}</div>
+<div class="hd"><h2>${p.t} board</h2><span class="tg">${p.r.filter(r=>r[1]).map(r=>`<span>${r[1]} · ${r[0]}</span>`).join("")}</span></div>
+<div class="box" style="margin-bottom:16px"><b>${pc}% done</b> · ${dn}/${T.length} tasks<div class="stg" style="margin-top:8px">${Array.from({length:10},(_,k)=>`<i class="${k<pc/10?"f":""}"></i>`).join("")}</div></div><div class="board">${["To do","Doing","Done"].map((n,c)=>`<div class="col" data-col="${c}"><h3>${n} (${T.filter(t=>t[1]==c).length})</h3>${T.map((t,k)=>t[1]==c?`<div class="tk" draggable="true" data-k="${k}"><span>${t[0]}</span><button class="ic" data-a="mv" data-k="${k}" aria-label="Move">${c==2?"↺":"→"}</button></div>`:"").join("")}</div>`).join("")}</div>
+<div class="tools" style="margin-top:18px"><input class="in" id="nt" placeholder="New task…" style="flex:1;min-width:200px"><button class="btn s or" data-a="at">Add task</button></div><h4 style="font:800 20px var(--h);margin:26px 0 10px">Activity</h4><ul class="hist">${(S.act||[]).filter(a=>a[0]==proj).slice(0,6).map(a=>`<li>${a[1]}</li>`).join("")||"<li>No activity yet. Move a task to start the feed.</li>"}</ul></div>`},
+messages(){const t=S.th[thr];return `<div class="w pg"><h1>Messages</h1><p class="sub">Talk to people before you commit.</p><div class="msg"><div class="th">${S.th.map((x,k)=>`<button class="${k==thr?"on":""}" data-a="th" data-k="${k}"><div class="av" style="background:${avc(x.w)}">${ini(x.w)}</div><div><b>${x.w}</b><small>${x.m[x.m.length-1][1]}</small></div></button>`).join("")}</div>
+<div class="cv"><div class="cvb" id="cvb">${t.m.map(m=>`<div class="bub ${m[0]?"me":""}">${m[1]}</div>`).join("")}</div><div class="cvf"><input class="in" id="mi" placeholder="Message ${t.w.split(" ")[0]}…"><button class="btn s or" data-a="sm">Send</button></div></div></div></div>`},
+alerts(){
+    const collabs=(S.collabRequests||[]).filter(r=>r.to===S.user);
+
+    const collabHTML=`
+        <h2 style="margin:28px 0 14px">Collaboration requests</h2>
+        ${collabs.length?collabs.map(r=>`
+            <div class="box al" style="margin-bottom:14px">
+                <div class="av" style="background:${avc(r.from)}">
+                    ${ini(r.from)}
+                </div>
+                <div>
+                    <b>${r.from}</b> wants to collaborate with you.
+                </div>
+                ${r.status==="Pending"?`
+                    <div class="row">
+                        <button class="btn s or" data-a="acc" data-id="c${r.id}">Accept</button>
+                        <button class="btn s" data-a="dec" data-id="c${r.id}">Decline</button>
+                    </div>
+                `:`<b>${r.status} ✓</b>`}
+            </div>
+        `).join(""):'<div class="empty">No collaboration requests yet.</div>'}
+    `;
+
+    if(S.role==="dev"){
+        const m=S.reqs.filter(r=>r.who===S.user);
+        return `<div class="w pg">
+            <h1>My applications</h1>
+            <p class="sub">Roles you’ve applied for. Owners reply here.</p>
+            ${m.length?m.map(r=>`
+                <div class="box al" style="margin-bottom:14px">
+                    <div style="flex:1">
+                        <b>${r.role}</b> in <b>${idea(r.idea).t}</b>
+                        · owner ${idea(r.idea).a}
+                    </div>
+                    <b>${["Pending…","Accepted ✓","Declined"][r.st]}</b>
+                </div>
+            `).join(""):'<div class="empty">No applications yet.</div>'}
+            ${collabHTML}
+        </div>`;
+    }
+
+    const p=S.reqs.filter(r=>r.st==0&&idea(r.idea).a===S.user);
+
+    return `<div class="w pg">
+        <h1>Join requests</h1>
+        <p class="sub">${p.length} join request${p.length==1?"":"s"} waiting.</p>
+
+        ${S.reqs.filter(r=>idea(r.idea).a===S.user).map(r=>`
+            <div class="box al" style="margin-bottom:14px">
+                <div class="av" style="background:${avc(r.who)}">${ini(r.who)}</div>
+                <div><b>${r.who}</b> wants to join
+                    <b>${idea(r.idea).t}</b> as <b>${r.role}</b>
+                </div>
+                ${r.st==0?`
+                    <div class="row">
+                        <button class="btn s or" data-a="acc" data-id="${r.id}">Accept</button>
+                        <button class="btn s" data-a="dec" data-id="${r.id}">Decline</button>
+                    </div>
+                `:`<b>${r.st==1?"Accepted ✓":"Declined"}</b>`}
+            </div>
+        `).join("")}
+
+        ${collabHTML}
+    </div>`;
+},
+profile(){const my=S.ideas.filter(i=>S.role=="dev"?(mine(i)||S.reqs.some(r=>r.who===S.user&&r.idea==i.id&&r.st===1)):i.a===S.user);return `<div class="w pg"><div class="pf"><div class="av" style="background:#8fb3ff">${ini(S.user)}</div><div><h1 style="margin:0">${S.user}</h1><span class="chip on">${S.role=="owner"?"Idea owner":"Builder"}</span><p class="sub" style="margin:6px 0 0;max-width:34em">${S.role=="dev"?(S.link?"Portfolio: "+S.link:"Open to joining projects."):S.bio}</p></div><button class="btn s" data-a="out">Log out</button></div>
+<div class="stats" style="grid-template-columns:repeat(4,1fr);margin-bottom:24px"><div class="stat"><b>${S.role=="dev"?S.reqs.filter(r=>r.who===S.user).length:my.length}</b><span>${S.role=="dev"?"applications":"ideas posted"}</span></div><div class="stat"><b>${my.length}</b><span>projects</span></div><div class="stat"><b>${Object.values(S.saved).filter(Boolean).length}</b><span>saved</span></div><div class="stat"><b>${S.skills.length}</b><span>skills</span></div></div>
+<div class="box" ${S.role=="dev"?"":"hidden"}><b>Your skills</b> <span style="color:var(--muted)">(used to match you with open roles)</span><div class="tg" style="margin:10px 0">${S.skills.map((s,k)=>`<span class="m">${s} <a href="#profile" data-a="rs" data-k="${k}" aria-label="Remove ${s}">✕</a></span>`).join("")}</div><div class="row"><input class="in" id="ns" placeholder="Add a skill"><button class="btn s or" data-a="as">Add</button></div></div>
+${badgeBox()}<div class="hd" style="margin-top:34px"><h2>${S.role=="dev"?"Projects you’re on":"Your ideas"}</h2></div>${my.length?`<div class="grid">${my.map(card).join("")}</div>`:'<div class="empty">No ideas yet.</div>'}</div>`},
+login(){return loginV()}
+};
+const GATE=["peers","post","projects","messages","alerts","profile"];let LR="owner",NEXT="",ED=0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+S.notes=S.notes||[{to:"Aarav Sharma",t:"Karan Malhotra applied for Android dev in BusBuddy",r:0},{to:"Aarav Sharma",t:"Isha Patel applied for Maps API in BusBuddy",r:0},{to:"*",t:"Priya Mehta posted v3 of EcoTrack",r:0}];
+const mine2=()=>S.notes.filter(n=>n.to===S.user||n.to==="*");
+const note=(to,t)=>{S.notes.unshift({to,t,r:0})};
+function bell(){const l=S.logged?mine2():[],u=l.filter(n=>!n.r).length;$("bc").textContent=u||"";$("bp").innerHTML=l.length?l.slice(0,8).map(n=>`<div class="${n.r?"":"u"}" data-a="nread" data-i="${S.notes.indexOf(n)}">${n.t}</div>`).join("")+`<div data-a="nall" style="text-align:center;color:var(--muted)">Mark all read</div>`:`<div>No notifications yet.</div>`}
+const edForm=i=>`<div class="box" style="margin-top:6px"><b>Edit idea</b><label for="et" style="display:block;font-weight:700;margin:10px 0 4px">Title</label><input class="in" id="et" style="width:100%" value="${i.t}"><label for="ed" style="display:block;font-weight:700;margin:10px 0 4px">Description</label><textarea class="in" id="ed" rows="6" style="width:100%">${i.d}</textarea><div class="row" style="margin-top:12px"><button class="btn s or" data-a="edsave">Save new version</button><button class="btn s" data-a="edcancel">Cancel</button></div></div>`;
+const nf=()=>`<div class="w pg"><h1>Nothing here</h1><p class="sub">That page doesn’t exist or was removed.</p><a class="btn or" href="#explore">Browse ideas</a></div>`;
+const BX=[{b:"Third-year CSE. Builds full-stack apps and likes small, shippable scopes.",g:"github.com/karanm",p:["Hostel mess menu app","Campus events API","Club attendance tracker"]},{b:"Design student who prototypes in Figma first and hands over clean specs.",g:"behance.net/ishap",p:["Fest app UI kit","Library app redesign"]},{b:"ML enthusiast. Interested in recommendation and matching problems.",g:"github.com/rohitn",p:["Course recommender","Notes summariser"]},{b:"Writes docs, runs user interviews and does the research others skip.",g:"sneha-writes.in",p:["Hostel life survey","Open-source docs sprint"]}];
+V.idea=id=>{const i=idea(id);if(!i)return nf();sel=i.id;return `<div class="w pg"><div class="row" style="margin-top:26px"><a class="btn s" href="#explore">← All ideas</a><button class="btn s ye" data-a="share">Copy link</button></div><div class="ip" style="max-width:720px;margin-top:10px">${dBody(i).replace(/<button class="x".*?<\/a>/,"")}</div></div>`};
+V.builder=k=>{const p=PPL[k];if(!p)return nf();const x=BX[k],f=p[0].split(" ")[0],on=S.ideas.filter(i=>i.r.some(r=>r[1]&&r[1].startsWith(f))),e=S.endo&&S.endo[k];
+return `<div class="w pg"><div style="margin-top:26px"><a class="btn s" href="#home">← Back</a></div><div class="pf"><div class="av" style="background:${AVC[k%5]}">${ini(p[0])}</div><div><h1 style="margin:0">${p[0]}</h1><p class="sub" style="margin:6px 0 0">${p[1]}</p></div><span class="row"><button class="btn s ${S.people[k]?"ye":"or"}" data-a="inv" data-k="${k}">${S.people[k]?"Invited ✓":"Invite to a project"}</button><button class="btn s ${e?"ye":""}" data-a="endo" data-k="${k}">${e?"Endorsed ✓":"Endorse"} · ${ENDS[k]+(e?1:0)}</button><button class="btn s" data-a="msg" data-w="${p[0]}">Message</button></span></div>
+<div class="box"><b>About</b><p style="margin:6px 0 0">${x.b}</p></div>
+<div class="grid" style="margin:18px 0"><div class="box"><b>Skills</b><div class="tg" style="margin-top:10px">${p[2].split(" · ").map(s=>`<span class="m">${s}</span>`).join("")}</div></div><div class="box"><b>Past projects</b><ul style="margin:8px 0 0;padding-left:18px">${x.p.map(y=>`<li>${y}</li>`).join("")}</ul><p style="margin:10px 0 0;color:var(--muted)">${x.g}</p></div></div>
+<div class="hd"><h2>Currently on</h2></div>${on.length?`<div class="grid">${on.map(card).join("")}</div>`:'<div class="empty">Not on a project right now. Invite them to yours.</div>'}</div>`};
+const applied=(i,k)=>S.reqs.some(r=>r.who===S.user&&r.idea==i.id&&r.role===i.r[k][0]);
+const heroBtns=()=>!S.logged?`<button class="btn or" data-a="lrgo" data-r="owner">I have an idea</button><button class="btn" data-a="lrgo" data-r="dev">I want to build</button>`:S.role=="owner"?`<a class="btn or" href="#post">Post your idea</a><a class="btn" href="#explore">Explore ideas</a>`:`<a class="btn or" href="#explore">Find a project</a><a class="btn" href="#projects">My projects</a>`;
+const ctaBtn=()=>!S.logged?`<a class="btn ye" href="#login">Join IdeaForge</a>`:S.role=="owner"?`<a class="btn ye" href="#post">Post an idea</a>`:`<a class="btn ye" href="#explore">Browse open roles</a>`;
+const alertsDev=()=>{const m=S.reqs.filter(r=>r.who===S.user);return `<div class="w pg"><h1>My applications</h1><p class="sub">Roles you’ve applied for. Owners reply here.</p>${m.length?m.map(r=>`<div class="box al" style="margin-bottom:14px"><div style="flex:1"><b>${r.role}</b> in <b>${idea(r.idea).t}</b> · owner ${idea(r.idea).a}</div><b>${["Pending…","Accepted ✓","Declined"][r.st]}</b></div>`).join(""):'<div class="empty">No applications yet. Open a project in Explore and hit “I can do this”.</div>'}</div>`};
+const loginV=()=>{const o=LR=="owner";return `<div class="w pg"><div class="form" style="margin:30px auto"><h1>Join IdeaForge</h1><p class="sub">Pick how you’ll use it. Idea owners and builders have separate accounts.</p>${NEXT?`<div class="box ye" style="margin-bottom:14px"><b>You need to log in to open that page.</b> Pick a side below. Leave the email blank to try the demo.</div>`:""}
+<div class="board" style="grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px"><button class="box ${o?"or":""}" data-a="lr" data-r="owner" style="text-align:left;box-shadow:4px 4px 0 var(--sh)"><b style="font:800 20px var(--h)">I have an idea</b><br><small>Post it, find a team, accept requests.</small></button><button class="box ${o?"":"ye"}" data-a="lr" data-r="dev" style="text-align:left;box-shadow:4px 4px 0 var(--sh)"><b style="font:800 20px var(--h)">I’m a builder</b><br><small>Find projects that need your skills.</small></button></div>
+<label for="ln">Full name</label><input class="in" id="ln" placeholder="${o?"Aarav Sharma":"Rahul Iyer"}">
+<label for="le">College email (optional in the demo)</label><input class="in" id="le" type="email" placeholder="you@college.edu">
+<label for="lp">Password</label><input class="in" id="lp" type="password">
+${o?`<label for="lx">Your idea in one line (optional)</label><input class="in" id="lx" placeholder="An app that…">`:`<label for="lk">Your skills (comma separated)</label><input class="in" id="lk" placeholder="React, Node.js, Figma"><label for="lg">GitHub or portfolio link</label><input class="in" id="lg" placeholder="github.com/you">`}
+<div class="row" style="margin-top:20px"><button class="btn ${o?"or":"ye"}" data-a="in">Log in as ${o?"idea owner":"builder"}</button><button class="btn" data-a="in">Create account</button></div></div></div>`};
+function render(){let r=(LH.v.slice(1)||"home"),arg=null;const mm=r.match(/^(idea|builder)-(\d+)$/);if(mm){r=mm[1];arg=+mm[2]}if(!V[r])r="home";if(!S.logged&&GATE.includes(r)){NEXT=r;r="login"}if(S.logged&&r=="post"&&S.role!="owner"){r="explore";toast("Only idea owners can post. Log in with an owner account.")}
+const pend=S.role=="owner"?S.reqs.filter(x=>x.st==0&&idea(x.idea).a===S.user).length:0;
+$("nav").innerHTML=[["home","Home"],["explore","Explore"],["builders",S.role=="dev"?"Idea givers":"Builders"],...(S.logged?[["peers",S.role=="dev"?"Builders":"Idea givers"]]:[]),["projects",S.role=="owner"?"My ideas":"My projects"],["messages","Messages"],["alerts",S.role=="owner"?"Requests":"Applications"]].map(([k,n])=>`<a href="#${k}" class="${r==k?"on":""}">${n}${k=="alerts"&&pend&&S.logged?`<span class="bd">${pend}</span>`:""}</a>`).join("");
+$("auth").innerHTML=S.logged?`${S.role=="owner"?'<a class="btn s ye" href="#post">+ Post idea</a>':'<a class="btn s ye" href="#explore">Find projects</a>'}<a href="#profile" title="Profile"><div class="av" style="background:${S.role=="owner"?"#ffb078":"#8fb3ff"}">${ini(S.user)}</div></a>`:`<a class="btn s or" href="#login">Log in</a>`;
+try{$("app").innerHTML=V[r](arg)}catch(err){console.error(err);$("app").innerHTML='<div class="w pg"><div class="empty"><b>Something went wrong on this page.</b><br>'+esc(String(err.message))+'<br><br><button class="btn or" data-a="reset">Reset saved data</button></div></div>'}
+scrollTo(0,0);try{bell();cnt()}catch(err){console.error(err)}lastR=cur}
+function drawer(){if(/^#idea-/.test(LH.v)){const y=scrollY;render();scrollTo({top:y,behavior:"instant"});return}const i=idea(sel);$("dr").innerHTML=dBody(i)}
+function dBody(i){if(ED==i.id)return edForm(i);return `<button class="x" data-a="cl" aria-label="Close">✕</button><a class="btn s" href="#idea-${i.id}">Open full page</a><div class="tg"><span style="background:${COL[i.c]};color:#141210">${i.c}</span><span>${i.s}</span></div><h2>${i.t}</h2><p>${i.d}</p>${lnk(i)}<p style="color:var(--muted)">By <b>${i.a}</b> · ${i.age?i.age+" days ago":"today"}</p>${i.closed?'<p><b>This idea is closed to new requests.</b></p>':""}${i.a!==S.user?`<button class="btn s" data-a="msg" data-w="${i.a}">Message ${i.a.split(" ")[0]}</button>`:""}${i.a===S.user&&S.role=="owner"?`<div class="row" style="margin:8px 0"><button class="btn s" data-a="edit">Edit idea</button><button class="btn s ${i.closed?"ye":""}" data-a="closeidea">${i.closed?"Reopen idea":"Close idea"}</button></div>`:""}
+<h4>Team (${i.r.length-open(i)}/${i.r.length})</h4>${i.r.map((r,k)=>r[1]?`<div class="rl"><div class="av" style="background:${avc(r[1])}">${ini(r[1])}</div><div><b>${r[1]}</b><small>${r[0]}</small></div></div>`:`<div class="rl dash"><div><b>${r[0]}</b><small>${match(r[0])?"Matches your skills":"Open spot"}</small></div>${S.role=="dev"&&!i.closed?`<button class="btn s ${applied(i,k)?"ye":"or"}" data-a="req" data-k="${k}"${applied(i,k)?" disabled":""}>${applied(i,k)?"Applied ✓":"I can do this"}</button>`:""}</div>`).join("")}
+<h4>Discussion (${i.cm.length})</h4>${i.cm.map(c=>`<div class="cm"><b>${c[0]}</b><br>${c[1]}</div>`).join("")||'<p style="color:var(--muted)">No comments yet.</p>'}
+<div class="row"><input class="in" id="ci" placeholder="Add a comment…" style="flex:1"><button class="btn s or" data-a="cmt">Post</button></div>
+<h4>Version history</h4><ul class="hist">${i.h.map(h=>`<li>${h}</li>`).join("")}</ul>`}
+function openD(id){sel=id;drawer();$("ov").classList.add("on");$("dr").classList.add("on")}
+function closeD(){$("ov").classList.remove("on");$("dr").classList.remove("on");$("bp").hidden=true}
+const need=()=>{if(!S.logged){closeD();LH.v="login";toast("Log in first");return true}};
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-a]"),a=b&&b.dataset.a,d=b&&b.dataset;let re=true;if(a!="bell"&&a!="nread"&&a!="nall"&&!e.target.closest(".bp"))$("bp").hidden=true;
+ if(!a){const c=e.target.closest("[data-id]");if(c&&!e.target.closest("button")){openD(c.dataset.id)}return}
+ if(a=="up"||a=="sv"){if(need())return;const m=a=="up"?S.ups:S.saved;m[d.id]=!m[d.id]}
+ else if(a=="cat")F.cat=d.c;else if(a=="fit")F.fit=!F.fit;else if(a=="svf")F.sv=!F.sv;
+ else if(a=="reset"){try{localStorage.removeItem("if4")}catch(e){}location.reload();return}
+else if(a=="co"){
+    if(need())return;
+    S.collab=S.collab||{};
+    S.collabRequests=S.collabRequests||[];
+
+    const existing=S.collabRequests.find(r=>
+        r.from===S.user &&
+        r.to===d.p &&
+        r.status==="Pending"
+    );
+
+    if(existing){
+        toast("You have already sent a request to "+d.p.split(" ")[0]);
+        return;
+    }
+
+    S.collab[d.p]=true;
+
+    S.collabRequests.unshift({
+        id:Date.now(),
+        from:S.user,
+        to:d.p,
+        status:"Pending",
+        createdAt:new Date().toISOString()
+    });
+
+    note(d.p,S.user+" sent you a collaboration request");
+    save();
+    toast("Collab request sent to "+d.p.split(" ")[0]);
+} else if(a=="inv"){if(need())return;S.people[d.k]=!S.people[d.k];if(S.people[d.k])toast("Invite sent")}
+ else if(a=="cl"){closeD();re=false}
+ else if(a=="req"){if(need())return;const ii=idea(sel);S.sent[sel+"-"+d.k]=1;S.reqs.push({id:Date.now(),who:S.user,role:ii.r[d.k][0],idea:ii.id,st:0});note(ii.a,S.user+" applied for "+ii.r[d.k][0]+" in "+ii.t);toast("Application sent to "+ii.a);save();drawer();return}
+ else if(a=="cmt"){const v=esc($("ci").value.trim());if(!v||need())return;idea(sel).cm.push([S.user.split(" ")[0],v]);if(idea(sel).a!==S.user)note(idea(sel).a,S.user.split(" ")[0]+" commented on "+idea(sel).t);save();drawer();return}
+ else if(a=="pub"){
+    const t = esc($("pt").value.trim());
+    const ds = esc($("pd").value.trim());
+    const r = $("pr").value.split(",")
+        .map(x => esc(x.trim()))
+        .filter(Boolean);
+
+    if(!t || !ds || !r.length){
+        toast("Add a title, description and at least one skill");
+        return;
+    }
+
+    const cat=$("pc").value,stg=$("ps").value,lk=esc($("pk").value.trim());
+    const done=idea=>{(S.links=S.links||{})[idea.id]=lk;F.q="";F.cat="All";confetti();toast("Your idea is live");save();LH.v="explore"};
+    (async()=>{
+        try{
+            const res=await fetch("http://localhost:3001/ideas",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:t,category:cat,stage:stg,description:ds,skills_needed:r,author_name:S.user})});
+            const data=await res.json();
+            if(!res.ok)throw new Error(data.message||"Failed to save idea");
+            const sv=data.idea,idea={id:1000000000+Number(sv.id),t:sv.title,c:sv.category,s:sv.stage,a:sv.author_name||S.user,d:sv.description,r:(sv.skills_needed||[]).map(x=>[x,null]),u:0,age:0,cm:[],h:["v1 – idea posted"]};
+            S.ideas.unshift(idea);done(idea);
+        }catch(err){
+            console.error("Saving to database failed:",err);
+            const idea={id:Date.now(),t:t,c:cat,s:stg,a:S.user,d:ds,r:r.map(x=>[x,null]),u:0,age:0,cm:[],h:["v1 – idea posted"]};
+            S.ideas.unshift(idea);done(idea);toast("Backend offline: saved on this device only");
+        }
+    })();
+
+    return;
+}
+ else if(a=="skq"){F.q=d.s.toLowerCase();F.cat="All";LH.v="explore"}
+ else if(a=="catgo"){F.cat=d.c;F.q="";LH.v="explore"}
+ else if(a=="bsk"){BQ=BQ==d.s.toLowerCase()?"":d.s.toLowerCase()}
+ else if(a=="osk"){const k=S.skills.indexOf(d.s);k<0?S.skills.push(d.s):S.skills.splice(k,1)}
+ else if(a=="odone"){S.onb=1;toast("Roles matched to your skills")}
+ else if(a=="pal"){pal(1);re=false}
+ else if(a=="pj")proj=+d.id;
+ else if(a=="mv"){const t=S.tasks[proj][d.k];t[1]=(t[1]+1)%3;logA(proj,S.user.split(" ")[0]+" moved “"+t[0]+"” to "+["To do","Doing","Done"][t[1]])}
+ else if(a=="at"){const v=esc($("nt").value.trim());if(!v)return;(S.tasks[proj]=S.tasks[proj]||[]).push([v,0]);logA(proj,S.user.split(" ")[0]+" added “"+v+"”")}
+ else if(a=="th")thr=+d.k;
+ else if(a=="sm"){const v=esc($("mi").value.trim());if(!v)return;const t=S.th[thr];t.m.push([1,v]);save();render();const k=thr;
+  setTimeout(()=>{S.th[k].m.push([0,["Sounds good!","Let’s sync tonight.","I’ll look into it."][Math.floor(Math.random()*3)]]);save();if(LH.v=="#messages")render()},900);return}
+else if(a=="acc"||a=="dec"){
+    if(String(d.id).startsWith("c")){
+        const r=S.collabRequests.find(x=>String(x.id)===String(d.id).slice(1));
+        if(!r)return;
+
+        r.status=a=="acc"?"Accepted":"Declined";
+
+        note(r.from,
+            a=="acc"
+            ? r.to+" accepted your collaboration request"
+            : r.to+" declined your collaboration request"
+        );
+
+        toast(a=="acc"?"Collaboration request accepted":"Collaboration request declined");
+    }else{
+        const r=S.reqs.find(x=>x.id==d.id);
+        if(!r)return;
+
+        r.st=a=="acc"?1:2;
+
+        if(a=="dec")note(r.who,"Your application for "+r.role+" in "+idea(r.idea).t+" wasn’t accepted");
+
+        if(a=="acc"){
+            const i=idea(r.idea),s=i.r.find(x=>x[0]==r.role&&!x[1]);
+            if(s)s[1]=r.who;
+            note(r.who,"Accepted! You’re now "+r.role+" in "+idea(r.idea).t);
+            toast(r.who.split(" ")[0]+" joined your team");
+            if(!open(i)){confetti();toast("Team complete! 🎉")}
+        }
+    }
+} else if(a=="as"){const v=esc($("ns").value.trim());if(v&&!S.skills.includes(v))S.skills.push(v)}
+ else if(a=="rs"){e.preventDefault();S.skills.splice(d.k,1)}
+ else if(a=="bell"){if(need())return;$("bp").hidden=!$("bp").hidden;re=false}
+ else if(a=="nread"){S.notes[d.i].r=1}
+ else if(a=="nall"){mine2().forEach(n=>n.r=1)}
+ else if(a=="msg"){if(need())return;let k=S.th.findIndex(t=>t.w===d.w);if(k<0){S.th.push({w:d.w,m:[[0,"New conversation. Say hello."]]});k=S.th.length-1}thr=k;save();closeD();const same=LH.v=="#messages";LH.v="messages";if(same)render();return}
+ else if(a=="edit"){ED=sel;drawer();return}
+ else if(a=="edcancel"){ED=0;drawer();return}
+else if(a=="edsave"){
+    const i = idea(sel);
+    const t = esc($("et").value.trim());
+    const ds = esc($("ed").value.trim());
+
+    if (!t || !ds) {
+        toast("Title and description can’t be empty");
+        return;
+    }
+
+    const dbId = Number(i.id) - 1000000000;
+
+    if (!Number.isInteger(dbId) || dbId <= 0) {
+        toast("This idea cannot be updated in the database");
+        return;
+    }
+
+    (async () => {
+        try {
+            const response = await fetch(`http://localhost:3001/ideas/${dbId}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    title: t,
+                    category: i.c,
+                    stage: i.s,
+                    description: ds,
+                    skills_needed: i.r.map(skill => skill[0])
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Update failed");
+            }
+
+            i.t = data.title;
+i.d = data.description;
+            i.h.unshift("v" + (i.h.length + 1) + " – edited by " + S.user.split(" ")[0]);
+
+            ED = 0;
+            save();
+            toast("Saved as a new version");
+            drawer();
+
+        } catch (error) {
+            console.error("Idea update failed:", error);
+            toast("Could not update idea. Check backend.");
+        }
+    })();
+
+    return;
+} else if(a=="closeidea"){const i=idea(sel);i.closed=!i.closed;toast(i.closed?"Idea closed to new requests":"Idea reopened");save();drawer();return}
+ else if(a=="theme"){const h=document.documentElement,dk=h.dataset.theme?h.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;h.dataset.theme=dk?"light":"dark";try{localStorage.setItem("ifth",h.dataset.theme)}catch(x){}re=false}
+ else if(a=="share"){try{navigator.clipboard.writeText(location.href).catch(()=>{})}catch(x){}toast("Link copied");re=false}
+ else if(a=="endo"){if(need())return;S.endo=S.endo||{};S.endo[d.k]=!S.endo[d.k]}
+ else if(a=="out"){S.logged=false;S.role=null;LH.v="login";toast("Logged out")}
+ else if(a=="lr"){LR=d.r;render();return}
+ else if(a=="lrgo"){LR=d.r;LH.v="login";return}
+ else if(a=="in"){const o=LR=="owner",nm=esc($("ln").value.trim());S.role=LR;S.user=nm||(o?"Aarav Sharma":"Rahul Iyer");
+  if(o){const x=esc($("lx").value.trim());if(x)S.bio=x}else{const k=$("lk").value.split(",").map(x=>esc(x.trim())).filter(Boolean);S.skills=k.length?k:["React","Node.js","Figma"];S.link=esc($("lg").value.trim())}
+  S.logged=true;toast("Welcome, "+S.user.split(" ")[0]);save();const nx=NEXT&&!(NEXT=="post"&&!o)?NEXT:"home";NEXT="";const same=LH.v=="#"+nx;LH.v=nx;if(same)render();return}
+ save();if(re)render()});
+document.addEventListener("input",e=>{if(e.target.id=="bq"){BQ=e.target.value.toLowerCase();const p=e.target.selectionStart;render();const q=$("bq");q.focus();q.setSelectionRange(p,p)}if(e.target.id=="q"){F.q=e.target.value.toLowerCase();const p=e.target.selectionStart;render();const q=$("q");q.focus();q.setSelectionRange(p,p)}});
+document.addEventListener("change",e=>{if(e.target.id=="so"){F.sort=e.target.value;render()}});
+document.addEventListener("keydown",e=>{if(e.key=="Escape")closeD();if(e.key=="Enter"&&e.target.id=="mi")document.querySelector('[data-a="sm"]').click()});
+try{const t=localStorage.getItem("ifth");if(t)document.documentElement.dataset.theme=t}catch(x){}
+let dk=null;const clr=()=>document.querySelectorAll(".col.hl").forEach(x=>x.classList.remove("hl"));
+document.addEventListener("dragstart",e=>{const t=e.target.closest&&e.target.closest(".tk");if(t){dk=+t.dataset.k;e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",String(dk))}});
+document.addEventListener("dragover",e=>{const c=e.target.closest&&e.target.closest(".col");if(dk!==null&&c){e.preventDefault();clr();c.classList.add("hl")}});
+document.addEventListener("drop",e=>{const c=e.target.closest&&e.target.closest(".col");if(dk!==null&&c){e.preventDefault();S.tasks[proj][dk][1]=+c.dataset.col;logA(proj,S.user.split(" ")[0]+" moved “"+S.tasks[proj][dk][0]+"” to "+["To do","Doing","Done"][+c.dataset.col]);dk=null;save();render()}});
+document.addEventListener("dragend",()=>{dk=null;clr()});
+
+let cur=location.hash.slice(1),lastR=null;
+const LH={get v(){return "#"+cur},set v(x){x=String(x).replace(/^#/,"");const ch=x!==cur;cur=x;try{location.hash=x}catch(e){}if(ch){closeD();Promise.resolve().then(()=>{if(lastR!==cur)render()})}}};
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&!a.dataset.a&&a.getAttribute("href").length>1){e.preventDefault();LH.v=a.getAttribute("href")}},true);
+let LD=0,CU=0,BQ="";const ST={students:520,prog:87,launched:12};
+const STG=["Just an idea","Prototype","Building","Launched"],si=i=>Math.max(0,STG.indexOf(i.s)),ENDS=[12,8,15,6,9,11,7,10];
+PPL.push(["Meera Joshi","Flutter dev","Flutter · Dart"],["Arjun Rao","Backend dev","Node · PostgreSQL"],["Divya Shetty","Product designer","Figma · Branding"],["Vikram Das","Data analyst","Python · SQL"]);
+BX.push({b:"Ships cross-platform apps and loves tidy state management.",g:"github.com/meeraj",p:["Hostel laundry tracker","Fest ticketing app"]},{b:"Backend dev who enjoys schema design and fast APIs.",g:"github.com/arjunr",p:["Placement portal API","Library inventory DB"]},{b:"Turns messy ideas into clear brand and product design.",g:"behance.net/divyas",p:["Club branding kit","Canteen app UX"]},{b:"Analyses campus data and builds simple dashboards.",g:"github.com/vikramd",p:["Attendance insights","Mess feedback dashboard"]});
+const TK=["Karan joined BusBuddy as Android dev","EcoTrack just passed 124 upvotes","MindMates shipped v2 with moderation","Plate Share is looking for an Outreach lead","Neha commented on PeerLearn"];
+const tick=()=>{const h=[...S.notes.slice(0,3).map(n=>n.t),...TK].map(x=>`<span>✦ ${x}</span>`).join("");return `<div class="tick"><div>${h+h}</div></div>`};
+const stk=i=>i.u>=100?'<div class="stk">🔥 Hot</div>':i.age<=2?'<div class="stk">New</div>':"";
+const nb=n=>`<b data-n="${n}">${CU?n:0}</b>`;
+function cnt(){const e=document.querySelectorAll("[data-n]");if(!e.length||CU)return;CU=1;e.forEach(el=>{const n=+el.dataset.n;let c=0;const t=setInterval(()=>{c+=Math.max(1,Math.ceil(n/25));if(c>=n){c=n;clearInterval(t)}el.textContent=c},30)})}
+
+const ul=a=>`<ul style="margin:8px 0 0;padding-left:18px">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`,g2='style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"';
+const idk=()=>{const m={};S.ideas.forEach(i=>{const o=m[i.a]=m[i.a]||{n:0,u:0,o:0};o.n++;o.u+=i.u;o.o+=open(i)});return Object.entries(m).sort((a,b)=>b[1].u-a[1].u).slice(0,4)};
+const aboutGivers=()=>`<section class="sec"><div class="hd"><h2>About idea givers</h2></div><div class="grid" ${g2}><div class="box"><h3 style="font-size:24px">Who they are</h3><p>Students with a real problem to solve and a clear picture of the product, but not every skill needed to build it. They own the vision and lead the project.</p><b>What an idea giver shares</b>${ul(["The problem and who it helps","What is already done (idea, prototype or build)","The exact roles they need, like Flutter dev or UI designer"])}</div><div class="box"><h3 style="font-size:24px">What they expect from you</h3>${ul(["Reply to their message or request within a couple of days","Be honest about the time you can give each week","Share progress on the project board so everyone stays in sync","Suggest improvements in the comments, not only code"])}<p style="color:var(--muted);margin:12px 0 0">Tip: apply to roles that match your skills. Those are highlighted in yellow.</p></div></div>
+<div class="hd" style="margin-top:24px"><h3 style="font-size:26px">Active idea givers</h3></div>${idk().map(([n,o])=>`<div class="rl"><div class="av" style="background:${avc(n)}">${ini(n)}</div><div><b>${n}</b><small>${o.n} idea${o.n==1?"":"s"} · ${o.u} upvotes · ${o.o} open role${o.o==1?"":"s"}</small></div><button class="btn s ye" data-a="skq" data-s="${n}">See their ideas</button></div>`).join("")}</section>`;
+const aboutBuilders=()=>`<section class="sec"><div class="hd"><h2>About builders</h2></div><div class="grid" ${g2}><div class="box"><h3 style="font-size:24px">Who they are</h3><p>Students who want to build something real with a team. Developers, designers, researchers and data people who join a project for the experience and the result.</p><b>What a builder offers</b>${ul(["A specific skill, listed on their profile","A portfolio or GitHub so you can check past work","Endorsements from people they have worked with"])}</div><div class="box"><h3 style="font-size:24px">What they look for in an idea</h3>${ul(["A clear problem and a small first version","Roles described precisely, not “need help”","An owner who answers messages and keeps the board updated","A project that adds something real to their portfolio"])}<p style="color:var(--muted);margin:12px 0 0">Tip: the more specific your open roles, the better the matches.</p></div></div>
+<div class="hd" style="margin-top:24px"><h3 style="font-size:26px">Builders to meet</h3><a class="btn s" href="#builders">All builders</a></div>${PPL.slice(0,4).map((p,k)=>`<a class="rl" href="#builder-${k}"><div class="av" style="background:${AVC[k%5]}">${ini(p[0])}</div><div><b>${p[0]}</b><small>${p[1]} · ${p[2]}</small></div><span class="btn s ye">View profile</span></a>`).join("")}</section>`;
+
+let PQ="";addEventListener("error",e=>{try{toast("Error: "+e.message)}catch(x){}});
+const coBtn=n=>{const on=(S.collab||{})[n];return `<button class="btn s ${on?"ye":""}" data-a="co" data-p="${n}">${on?"Collab sent ✓":"Team up"}</button>`};
+const WAYS=()=>S.role=="dev"?["Pair up on a role that needs two skills, like design and frontend","Review each other’s code and designs before you ship","Share a portfolio project and split the work","Recommend each other to idea givers"]:["Swap honest feedback on each other’s ideas","Merge two similar ideas into one stronger project","Refer builders who don’t fit your roles to each other","Co-own a bigger project and split the roles"];
+const collabBox=()=>!S.logged?"":`<section class="sec"><div class="box ye"><h3 style="font-size:24px">Collaborate with other ${S.role=="dev"?"builders":"idea givers"}</h3>${ul(WAYS())}<a class="btn or" style="margin-top:14px" href="#peers">Find ${S.role=="dev"?"builders":"idea givers"} to team up with →</a></div></section>`;
+V.peers=()=>{const dev=S.role=="dev",m={};
+S.ideas.forEach(i=>{(m[i.a]=m[i.a]||[]).push(i)});
+const L=(dev?PPL.map((p,k)=>({n:p[0],sub:p[1]+" · "+p[2],href:"#builder-"+k,tags:[]})):Object.entries(m).map(([n,a])=>({n,sub:a.length+" idea"+(a.length==1?"":"s")+" · "+a.reduce((t,i)=>t+i.u,0)+" upvotes · "+a.reduce((t,i)=>t+open(i),0)+" open roles",tags:a.map(i=>i.t)}))).filter(x=>x.n!==S.user&&(x.n+" "+x.sub+" "+x.tags.join(" ")).toLowerCase().includes(PQ));
+return `<div class="w pg"><h1>${dev?"Builders":"Idea givers"}</h1><p class="sub">${dev?"Team up with other builders. Pair on roles, review each other’s work, share a project.":"Team up with other idea givers. Swap feedback, merge similar ideas, share builders."}</p><div class="box ye" style="margin-bottom:16px"><b>Ways to collaborate</b>${ul(WAYS())}</div>
+<div class="tools"><input class="in" id="pq" value="${esc(PQ)}" placeholder="Search by name, ${dev?"skill":"idea"}" style="flex:1;min-width:200px"></div>
+${L.length?`<div class="ppl">${L.map((x,k)=>`<div class="pc"><div class="av" style="background:${avc(x.n)}">${ini(x.n)}</div><h3>${x.n}</h3><small>${x.sub}</small>${x.tags.length?`<div class="tg">${x.tags.map(t=>`<span>${t}</span>`).join("")}</div>`:""}${dev?`<a class="btn s" href="${x.href}">View profile</a>`:`<button class="btn s" data-a="skq" data-s="${x.n}">See their ideas</button>`}<button class="btn s" data-a="msg" data-w="${x.n}">Message</button>${coBtn(x.n)}</div>`).join("")}</div>`:'<div class="empty">Nobody matches.</div>'}</div>`};
+document.addEventListener("input",e=>{if(e.target.id=="pq"){PQ=e.target.value.toLowerCase();const p=e.target.selectionStart;render();const q=$("pq");q.focus();q.setSelectionRange(p,p)}});
+const about=()=>`<section class="sec"><div class="hd"><h2>About IdeaForge</h2></div><div class="box"><p style="margin:0 0 16px;font-size:18px">IdeaForge is a campus platform where students post project ideas, say which skills they are missing, and find teammates to build them. Nothing stays stuck in a notes app.</p><div class="steps"><div class="step"><h3>For idea givers</h3><p>Post an idea, list the roles you need, review join requests and run the project from one board.</p></div><div class="step"><h3>For builders</h3><p>Browse ideas, see which open roles match your skills, apply, and build alongside the team.</p></div><div class="step"><h3>For everyone</h3><p>Comments, messages, versions, task boards and notifications keep the whole team in one place.</p></div></div></div></section>${collabBox()}${S.role=="dev"?aboutBuilders()+aboutGivers():aboutGivers()+aboutBuilders()}`;
+const SK=["React","Node.js","Python","Figma","Flutter","Android","ML","Writing"];
+const onb=()=>S.logged&&S.role=="dev"&&!S.onb?`<section class="sec"><div class="box ye"><b>Pick your skills</b> and we’ll match you with open roles<div class="tools" style="margin:12px 0">${SK.map(s=>`<button class="chip ${S.skills.includes(s)?"on":""}" data-a="osk" data-s="${s}">${s}</button>`).join("")}</div><button class="btn s or" data-a="odone">Done</button></div></section>`:"";
+const potw = top => {
+    const sevenDays = 7 * 24 * 60 * 60 * 1000;
+
+    const eligible = S.ideas
+        .filter(i => {
+            const isDatabaseIdea = Number(i.id) >= 1000000000;
+            const postedDate = new Date(i.createdAt).getTime();
+            const isOldEnough = Number.isFinite(postedDate) &&
+                (Date.now() - postedDate >= sevenDays);
+
+            return isDatabaseIdea && isOldEnough;
+        })
+        .sort((a, b) => b.u - a.u);
+
+    const p = eligible.find(i => open(i)) || eligible[0];
+
+    if (!p) {
+        return `<section class="sec">
+            <div class="hd"><h2>Idea of the week</h2></div>
+            <div class="empty">No eligible ideas yet. Check back soon!</div>
+        </section>`;
+    }
+
+    return `<section class="sec">
+        <div class="hd"><h2>Idea of the week</h2></div>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+            <div style="position:relative">
+                <div class="stk" style="top:-14px;right:14px;font-size:15px">★ Pick of the week</div>
+                ${card(p)}
+            </div>
+            <div class="box">
+                <h3 style="font-size:30px">${p.t}</h3>
+                <p>${p.d}</p>
+                <b>Still needed</b>
+                <div class="tg" style="margin:8px 0 14px">
+                    ${p.r.filter(r => !r[1]).map(r => `<span class="m">${r[0]}</span>`).join("") || "Team is full"}
+                </div>
+                <a class="btn or" href="#idea-${p.id}">View idea →</a>
+            </div>
+        </div>
+    </section>`;
+};const tiles=()=>`<section class="sec"><div class="hd"><h2>Browse by category</h2></div><div class="tiles">${CATS.map(c=>`<button class="tile" data-a="catgo" data-c="${c}" style="background:${COL[c]}"><b>${S.ideas.filter(i=>i.c==c).length}</b>${c}</button>`).join("")}</div></section>`;
+const chal=()=>{const dl=Math.max(0,Math.ceil((new Date("2026-11-30")-Date.now())/864e5));return `<div class="cta" style="background:var(--ye)"><div><b style="text-transform:uppercase;letter-spacing:.06em">Monthly challenge · ${dl} days left</b><h2>Campus Sustainability Sprint</h2><p style="margin:8px 0 0">Post or join an idea that cuts waste, energy or water on campus.</p></div><button class="btn or" data-a="catgo" data-c="Sustainability">See entries</button></div>`};
+const LAUNCHED=[["CampusCart","Technology","Used by 340 students","Rahul I. · Isha P."],["NoteSwap","Education","1,200 notes shared","Ananya S. · Karan M."],["GreenBin","Sustainability","8 hostels onboard","Priya M. · Dev R."]];
+const shipped=()=>`<section class="sec"><div class="hd"><h2>Shipped 🚀</h2></div><div class="grid">${LAUNCHED.map(l=>`<div class="card" style="cursor:default"><div class="band" style="background:${COL[l[1]]}"><span>${l[1]}</span><span>Launched</span></div><div class="cb"><h3>${l[0]}</h3><p>${l[2]}</p><div class="stg"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div><small style="color:var(--muted)">Team: ${l[3]}</small></div></div>`).join("")}</div></section>`;
+const lnk=i=>{const l=(S.links||{})[i.id];if(!l)return"";const h=/^https?:\/\//.test(l)?l:"https://"+l;return `<p>🔗 <a href="${h}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">${l}</a></p>`};
+const logA=(p,t)=>{(S.act=S.act||[]).unshift([p,t,Date.now()])};
+const badgeBox=()=>{const my=S.ideas.filter(i=>i.a===S.user),B=[["✍️","First idea",my.length>0],["🤝","Team player",S.ideas.some(i=>i.a!==S.user&&i.r.some(r=>r[1]===S.user))],["📨","Applicant",S.reqs.some(r=>r.who===S.user)],["🔥","Crowd favourite",my.some(i=>i.u>=50)],["⭐","Collector",Object.values(S.saved).some(Boolean)]];return `<div class="box" style="margin-top:24px"><b>Badges</b><div class="tg" style="margin-top:10px">${B.map(b=>`<span class="${b[2]?"m":""}" style="${b[2]?"":"opacity:.4"}">${b[0]} ${b[1]}</span>`).join("")}</div></div>`};
+V.builders=()=>{const l=PPL.map((p,k)=>[p,k]).filter(([p])=>p.join(" ").toLowerCase().includes(BQ)),top=PPL.map((p,k)=>[p,k]).sort((a,b)=>ENDS[b[1]]-ENDS[a[1]]).slice(0,3);
+return `<div class="w pg"><h1>Builders</h1><p class="sub">${l.length} students you can invite to a project.</p><div class="tools"><input class="in" id="bq" value="${esc(BQ)}" placeholder="Search by name or skill" style="flex:1;min-width:200px">${["React","Figma","Python","Node","Flutter"].map(s=>`<button class="chip ${BQ==s.toLowerCase()?"on":""}" data-a="bsk" data-s="${s}">${s}</button>`).join("")}</div>
+<div class="hd"><h2>Top builders this month</h2></div>${top.map(([p,k],r)=>`<a class="rl" href="#builder-${k}"><b style="font:800 26px var(--h)">${r+1}</b><div class="av" style="background:${AVC[k%5]}">${ini(p[0])}</div><div><b>${p[0]}</b><small>${p[1]}</small></div><span class="btn s ye">${ENDS[k]} endorsements</span></a>`).join("")}
+<div class="hd" style="margin-top:30px"><h2>Everyone</h2></div>${l.length?`<div class="ppl">${l.map(([p,k])=>`<div class="pc"><div class="av" style="background:${AVC[k%5]}">${ini(p[0])}</div><h3><a href="#builder-${k}">${p[0]}</a></h3><small>${p[1]} · ${p[2]}</small><a href="#builder-${k}" style="font-weight:700;text-decoration:underline">View profile →</a><button class="btn s ${S.people[k]?"ye":""}" data-a="inv" data-k="${k}">${S.people[k]?"Invited ✓":"Invite"}</button></div>`).join("")}</div>`:'<div class="empty">No builders match.</div>'}</div>`};
+
+const vb0=V.builders;
+V.builders=()=>{if(S.role!="dev")return vb0();const m={};S.ideas.forEach(i=>{if(i.a===S.user)return;(m[i.a]=m[i.a]||[]).push(i)});
+const l=Object.entries(m).filter(([n,a])=>(n+" "+a.map(i=>i.t+" "+i.c).join(" ")).toLowerCase().includes(BQ)).sort((a,b)=>b[1].reduce((t,i)=>t+i.u,0)-a[1].reduce((t,i)=>t+i.u,0));
+return `<div class="w pg"><h1>Idea givers</h1><p class="sub">${l.length} students who are looking for builders like you.</p><div class="tools"><input class="in" id="bq" value="${esc(BQ)}" placeholder="Search by name, idea or category" style="flex:1;min-width:200px"></div>
+${l.length?`<div class="ppl">${l.map(([n,a])=>`<div class="pc"><div class="av" style="background:${avc(n)}">${ini(n)}</div><h3>${n}</h3><small>${a.length} idea${a.length==1?"":"s"} · ${a.reduce((t,i)=>t+i.u,0)} upvotes · ${a.reduce((t,i)=>t+open(i),0)} open roles</small><div class="tg">${a.map(i=>`<span style="background:${COL[i.c]};color:#141210">${i.t}</span>`).join("")}</div><button class="btn s ye" data-a="skq" data-s="${n}">See their ideas</button><button class="btn s" data-a="msg" data-w="${n}">Message</button></div>`).join("")}</div>`:'<div class="empty">No idea givers match.</div>'}</div>`};
+function confetti(){for(let k=0;k<60;k++){const p=document.createElement("i");p.className="cf2";p.style.cssText=`left:${Math.random()*100}vw;background:${AVC[k%5]};animation-delay:${Math.random()*.5}s`;document.body.appendChild(p);setTimeout(()=>p.remove(),2500)}}
+const PG=[["Home","home"],["Explore","explore"],["Builders","builders"],["Post an idea","post"],["My projects","projects"],["Messages","messages"],["Profile","profile"]];
+function pal(o){$("pal").classList.toggle("on",!!o);if(o){$("pi").value="";plist();$("pi").focus()}}
+function plist(){const q=$("pi").value.toLowerCase(),it=[...PG.map(x=>["Go to "+x[0],x[1]]),...S.ideas.map(i=>["Idea · "+i.t,"idea-"+i.id]),...PPL.map((p,k)=>["Builder · "+p[0],"builder-"+k])].filter(x=>x[0].toLowerCase().includes(q)).slice(0,8);$("pl").innerHTML=it.map((x,k)=>`<div class="${k?"":"s"}" data-go="${x[1]}">${x[0]}</div>`).join("")||"<div>No results</div>"}
+const go=h=>{pal(0);const same=LH.v=="#"+h;LH.v=h;if(same)render()};
+$("pi").oninput=plist;$("pl").onclick=e=>{const g=e.target.closest("[data-go]");if(g)go(g.dataset.go)};
+addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()=="k"){e.preventDefault();pal(!$("pal").classList.contains("on"))}else if(e.key=="Escape")pal(0);else if(e.key=="Enter"&&e.target.id=="pi"){const g=document.querySelector("#pl [data-go]");if(g)go(g.dataset.go)}});
+async function loadDatabaseIdeas(){
+    try{
+        const response=await fetch("http://localhost:3001/ideas");
+        if(!response.ok)throw new Error("Could not fetch ideas");
+        const rows=await response.json();
+        const databaseIdeas=rows.map(row=>({id:1000000000+Number(row.id),createdAt: row.created_at,t:row.title,c:row.category,s:row.stage,a:row.author_name||"Anonymous",d:row.description,r:(row.skills_needed||[]).map(skill=>[skill,null]),u:0,age:0,cm:[],h:["v1 – idea posted"]}));
+        const originalIdeas=init().ideas;
+        const databaseIds=new Set();
+        rows.forEach(row=>{databaseIds.add(String(row.id));databaseIds.add("db-"+row.id);databaseIds.add(String(1000000000+Number(row.id)))});
+        const otherIdeas=S.ideas.filter(idea=>!databaseIds.has(String(idea.id)));
+        const restoredIdeas=[...originalIdeas,...otherIdeas.filter(idea=>!originalIdeas.some(o=>o.id===idea.id))];
+        S.ideas=[...databaseIdeas,...restoredIdeas];
+        save();
+        if(["#explore","#","#home"].includes(LH.v))render();
+        console.log("Ideas loaded successfully!");
+    }catch(error){console.error("Database loading failed:",error)}
+}
+addEventListener("hashchange",()=>{const n=location.hash.slice(1);if(n===lastR)return;cur=n;closeD();render()});render();
+loadDatabaseIdeas();
+</script>
+</body>
+</html>
