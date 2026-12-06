@@ -1,6 +1,17 @@
-# IdeaForge 🚀
+# IdeaForge
 
-IdeaForge is a student collaboration platform designed to turn innovative ideas into real projects by connecting creative thinkers with skilled builders.
+A platform for students to share, explore and develop innovative project ideas.
+
+## 🌐 Live Demo
+
+**Try IdeaForge here:** https://ideaforge-webapp.vercel.app/IdeaForgeFinal.html
+
+## 🛠️ Tech Stack
+
+- Frontend: HTML, CSS, JavaScript
+- Backend: Node.js, Express.js
+- Database: Supabase (PostgreSQL)
+
 
 ## 🎯 Project Objective
 
