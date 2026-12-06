@@ -330,10 +330,9 @@ else if(a=="co"){
     const done=idea=>{(S.links=S.links||{})[idea.id]=lk;F.q="";F.cat="All";confetti();toast("Your idea is live");save();LH.v="explore"};
     (async()=>{
         try{
-            const res=await fetch("http://localhost:3001/ideas",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:t,category:cat,stage:stg,description:ds,skills_needed:r,author_name:S.user})});
-            const data=await res.json();
+const res=await fetch("https://idea-forge-ruddy.vercel.app/ideas",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:t,category:cat,stage:stg,description:ds,skills_needed:r,author_name:S.user})});            const data=await res.json();
             if(!res.ok)throw new Error(data.message||"Failed to save idea");
-            const sv=data.idea,idea={id:1000000000+Number(sv.id),t:sv.title,c:sv.category,s:sv.stage,a:sv.author_name||S.user,d:sv.description,r:(sv.skills_needed||[]).map(x=>[x,null]),u:0,age:0,cm:[],h:["v1 – idea posted"]};
+            const sv=data.idea,idea={id:1000000000+Number(sv.id),t:sv.title,c:sv.category,s:sv.stage,a:sv.author_name||S.user,d:sv.description,r:parseSkills(sv.skills_needed).map(x=>[x,null]),u:0,age:0,cm:[],h:["v1 – idea posted"]};
             S.ideas.unshift(idea);done(idea);
         }catch(err){
             console.error("Saving to database failed:",err);
@@ -413,7 +412,7 @@ else if(a=="edsave"){
 
     (async () => {
         try {
-            const response = await fetch(`http://localhost:3001/ideas/${dbId}`, {
+            const response = await fetch(`https://idea-forge-ruddy.vercel.app/ideas/${dbId}`, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
@@ -567,12 +566,22 @@ function plist(){const q=$("pi").value.toLowerCase(),it=[...PG.map(x=>["Go to "+
 const go=h=>{pal(0);const same=LH.v=="#"+h;LH.v=h;if(same)render()};
 $("pi").oninput=plist;$("pl").onclick=e=>{const g=e.target.closest("[data-go]");if(g)go(g.dataset.go)};
 addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()=="k"){e.preventDefault();pal(!$("pal").classList.contains("on"))}else if(e.key=="Escape")pal(0);else if(e.key=="Enter"&&e.target.id=="pi"){const g=document.querySelector("#pl [data-go]");if(g)go(g.dataset.go)}});
+function parseSkills(value) {
+    if (Array.isArray(value)) return value;
+    if (typeof value !== "string" || !value.trim()) return [];
+
+    return value
+        .replace(/^\{|\}$/g, "")
+        .split(",")
+        .map(skill => skill.trim())
+        .filter(Boolean);
+}
 async function loadDatabaseIdeas(){
     try{
-        const response=await fetch("http://localhost:3001/ideas");
+        const response = await fetch("https://idea-forge-ruddy.vercel.app/ideas");
         if(!response.ok)throw new Error("Could not fetch ideas");
         const rows=await response.json();
-        const databaseIdeas=rows.map(row=>({id:1000000000+Number(row.id),createdAt: row.created_at,t:row.title,c:row.category,s:row.stage,a:row.author_name||"Anonymous",d:row.description,r:(row.skills_needed||[]).map(skill=>[skill,null]),u:0,age:0,cm:[],h:["v1 – idea posted"]}));
+        const databaseIdeas=rows.map(row=>({id:1000000000+Number(row.id),createdAt: row.created_at,t:row.title,c:row.category,s:row.stage,a:row.author_name||"Anonymous",d:row.description,r:parseSkills(row.skills_needed).map(skill=>[skill,null]),u:0,age:0,cm:[],h:["v1 – idea posted"]}));
         const originalIdeas=init().ideas;
         const databaseIds=new Set();
         rows.forEach(row=>{databaseIds.add(String(row.id));databaseIds.add("db-"+row.id);databaseIds.add(String(1000000000+Number(row.id)))});
